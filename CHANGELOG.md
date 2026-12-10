@@ -12,6 +12,10 @@
 
 ### Unreleased
 
+### v10.10.2 - 2026-12-10
+
+- :bug: ORA ignored CTRL+C during artifacts checks which meant you had to manually kill the process
+
 ### v10.10.1 - 2026-11-27
 
 - :bug: Add OXLint Config file
