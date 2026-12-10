@@ -48,7 +48,7 @@ export default class Drift {
             region: context.region
         });
 
-        const progress = ora(`Drift Detection: ${stackName}`).start();
+        const progress = ora({ text: `Drift Detection: ${stackName}`, discardStdin: false }).start();
 
         let StackDriftDetectionId: string | undefined;
         while (!StackDriftDetectionId) {

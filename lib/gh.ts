@@ -104,7 +104,7 @@ export default class GH {
         const timeout = options.timeout ?? 30 * 60 * 1000;
         const interval = options.interval ?? 30 * 1000;
         const startTime = Date.now();
-        const progress = ora(`GitHub Status Checks: ${this.context.sha}`).start();
+        const progress = ora({ text: `GitHub Status Checks: ${this.context.sha}`, discardStdin: false }).start();
 
         try {
             while (Date.now() - startTime < timeout) {
