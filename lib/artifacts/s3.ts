@@ -44,7 +44,7 @@ async function single(creds: DeployContext, objectTemplate: string): Promise<str
         gitsha: creds.sha
     });
 
-    const progress = ora(`S3 Object: AWS::S3:${object}`).start();
+    const progress = ora({ text: `S3 Object: AWS::S3:${object}`, discardStdin: false }).start();
     retries.set(object, 0);
 
     return new Promise<string>((resolve, reject) => {

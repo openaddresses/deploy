@@ -53,7 +53,7 @@ async function single(creds: DeployContext, imageTemplate: string): Promise<stri
         gitsha: creds.sha
     });
 
-    const progress = ora(`Docker Image: AWS::ECR:${image}`).start();
+    const progress = ora({ text: `Docker Image: AWS::ECR:${image}`, discardStdin: false }).start();
     retries.set(image, 0);
 
     if (image.split(':').length !== 2) {
