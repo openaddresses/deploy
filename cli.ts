@@ -2,10 +2,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import inquirer from 'inquirer';
 import { parseArgs } from 'node:util';
 import artifacts from './lib/artifacts.js';
 import mode from './lib/commands.js';
+import confirm from './lib/confirm.js';
 import Context from './lib/context.js';
 import GH from './lib/gh.js';
 import Git from './lib/git.js';
@@ -87,30 +87,12 @@ async function main(): Promise<void> {
         await mode.init.bucket?.(context);
 
         if (['create', 'update'].includes(command)) {
-            if (Git.uncommitted()) {
-                const response = await inquirer.prompt<{ uncommitted: boolean }>([{
-                    type: 'confirm',
-                    name: 'uncommitted',
-                    default: false,
-                    message: 'You have uncommitted changes. Continue?'
-                }]);
-
-                if (!response.uncommitted) {
-                    return;
-                }
+            if (Git.uncommitted() && !await confirm('You have uncommitted changes. Continue?')) {
+                return;
             }
 
-            if (!Git.pushed()) {
-                const response = await inquirer.prompt<{ unpushed: boolean }>([{
-                    type: 'confirm',
-                    name: 'unpushed',
-                    default: false,
-                    message: 'You have commits that have not been pushed. Continue?'
-                }]);
-
-                if (!response.unpushed) {
-                    return;
-                }
+            if (!Git.pushed() && !await confirm('You have commits that have not been pushed. Continue?')) {
+                return;
             }
 
             await checkArtifacts(context);

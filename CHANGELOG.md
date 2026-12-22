@@ -12,6 +12,11 @@
 
 ### Unreleased
 
+### v10.11.0 - 2026-12-22
+
+- :rocket: The uncommitted and unpushed prompts require an explicit `y` or `n`; an empty or unrecognised answer re-asks instead of defaulting to no
+- :arrow_up: Update to `inquirer@16`
+
 ### v10.10.2 - 2026-12-10
 
 - :bug: ORA ignored CTRL+C during artifacts checks which meant you had to manually kill the process

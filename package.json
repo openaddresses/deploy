@@ -33,11 +33,11 @@
         "@aws-sdk/client-secrets-manager": "^3.272.0",
         "@aws-sdk/client-sts": "^3.730.0",
         "@aws-sdk/credential-providers": "^3.272.0",
-        "@openaddresses/cfn-config": "^9.1.1",
+        "@openaddresses/cfn-config": "^9.2.0",
         "ajv": "^8.6.3",
         "cli-table": "^0.3.1",
         "handlebars": "^4.7.7",
-        "inquirer": "^15.0.0",
+        "inquirer": "^16.0.2",
         "ora": "^10.0.0",
         "prompt": "^1.0.0"
     },
