@@ -12,6 +12,8 @@
 
 ### Unreleased
 
+### v10.12.0 - 2026-12-29
+
 - :tada: `create` and `update` show ECS rollout progress while an `AWS::ECS::Service` is deploying: running, healthy, pending and failed task counts, stopped task reasons and ECS service events. Needs `ecs:DescribeServices`, `ecs:ListTasks`, `ecs:DescribeTasks` and `ecs:DescribeTaskDefinition`; without them the stack events print as before
 - :arrow_up: Update to `@openaddresses/cfn-config@9.3.0`
 
